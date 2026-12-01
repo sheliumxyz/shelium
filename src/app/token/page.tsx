@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   path: "/token",
   title: `${BRAND.symbol} | ${BRAND.name}`,
-  description: `${BRAND.symbol} is the community token of ${BRAND.name} on ${CHAIN.name}. Sealing, filling and checking proofs work without it; token features are a Concept.`,
+  description: `${BRAND.symbol} is the ${BRAND.name} token on ${CHAIN.name}. Sealing, filling and checking proofs work without it; token features are a Concept.`,
 });
 
 export default function TokenPage() {
@@ -15,7 +15,7 @@ export default function TokenPage() {
   const buy = buyUrl();
   return (
     <>
-      <PageHead index="07 / Token" title={`${BRAND.symbol},`} accent="the community token." lead={`Token name ${BRAND.tokenName}, ticker ${BRAND.symbol}, on ${CHAIN.name} (gas ${CHAIN.nativeSymbol}). Launchpad: TBA.`} />
+      <PageHead index="07 / Token" title={`${BRAND.symbol},`} accent="the project token." lead={`Token name ${BRAND.tokenName}, ticker ${BRAND.symbol}, on ${CHAIN.name} (gas ${CHAIN.nativeSymbol}). Launchpad: TBA.`} />
       <div className="lane pb-24 grid gap-6 max-w-[1000px]">
         <section className="panel grid gap-4">
           <div className="flex items-center gap-4">

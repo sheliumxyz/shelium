@@ -99,7 +99,7 @@ The site offers to add it when you connect.
 
 ## Token
 
-$SHELIUM is the community token of Shelium on Elysium. Contract address: announced on https://shelium.xyz at launch. It has no promised value. Token features (Concept, not built): credits for an execution-history API; checking a proof stays free.
+$SHELIUM is the Shelium token on Elysium. Contract address: announced on https://shelium.xyz at launch. It has no promised value. Token features (Concept, not built): credits for an execution-history API; checking a proof stays free.
 
 ## Deploy your own
 
