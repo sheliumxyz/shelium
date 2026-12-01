@@ -19,7 +19,7 @@ export default function TokenPage() {
       <div className="lane pb-24 grid gap-6 max-w-[1000px]">
         <section className="panel grid gap-4">
           <div className="flex items-center gap-4">
-            <img src="/brand/mark-tile.webp" alt={`${BRAND.symbol} token logo`} width={56} height={56} data-testid="token-logo" />
+            <img src="/brand/mark-tile.webp?v=f55418ce" alt={`${BRAND.symbol} token logo`} width={56} height={56} data-testid="token-logo" />
             <div>
               <p className="m-0 font-semibold">{BRAND.tokenName}</p>
               <p className="muted m-0">{BRAND.symbol}</p>

@@ -8,6 +8,7 @@ import { WALLETCONNECT_RDNS, useWallet, type DiscoveredWallet } from "@/componen
 import { WALLET_CATALOG, catalogIcon } from "@/config/wallets";
 import { ArrowUpRight, CheckIcon, CloseIcon, CopyIcon, LogOutIcon, PlayIcon, RefreshIcon, WalletIcon } from "@/components/site/Icons";
 import { useFocusTrap } from "@/components/site/useFocusTrap";
+import { Mark } from "@/components/site/Mark";
 
 /** Where "Open app" in the account menu goes: the console. */
 export const APP_HOME = "/seal";
@@ -96,7 +97,10 @@ function WalletDialog({ onClose }: { onClose: () => void }) {
       <div ref={box} role="dialog" aria-modal="true" aria-labelledby="wallet-title" className="rq-modal-box" data-testid="wallet-dialog" tabIndex={-1}>
         <div className="rq-modal-head">
           <div className="min-w-0">
-            <h2 id="wallet-title">Connect wallet</h2>
+            <h2 id="wallet-title" className="flex items-center gap-3">
+              <Mark size={28} />
+              Connect wallet
+            </h2>
             <p>Building a sheet, quoting it on the pool and checking fills need no wallet. Connecting shares your address only; it is needed to open a sealed order, fill a slot as its trader or matcher, or cancel. Every transaction opens in your wallet for you to read and sign. This site never holds a key; escrow sits in the book contract, never with us.</p>
           </div>
           <button type="button" aria-label="Close" onClick={close} className="rq-iconbtn shrink-0">
