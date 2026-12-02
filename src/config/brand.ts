@@ -3,7 +3,7 @@
 // page and every explorer link derive from it. Anything that is not a 0x + 40 hex address is treated as "not launched yet".
 
 /** Contract address of $SHELIUM on Elysium. "TBA" until the token exists. */
-const CA: string = "TBA";
+const CA: string = "0x47F0Dc588Bd2c049068f1Ecb5eCB7442DfAE0fBD";
 
 /**
  * True once the domain points at this deployment. While false, the production *.vercel.app host is served as is (kept
@@ -112,7 +112,10 @@ export function chartUrl(address: string): string | null {
  * Where $SHELIUM launches: TBA (no launchpad named by the owner). Until the CA is real the buy button says "At launch" and
  * links nowhere. Shelium itself never needs the token: sealing, filling and verifying work without it.
  */
-export const LAUNCHPAD = { name: "TBA" } as const;
+export const LAUNCHPAD = {
+  name: "Montra",
+  tokenUrl: (address: string) => `https://montramarkets.xyz/token/${address.toLowerCase()}`,
+} as const;
 
 export function buyUrl(): string | null {
   return isAddress(BRAND.ca) ? chartUrl(BRAND.ca) : null;

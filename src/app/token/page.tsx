@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHead } from "@/components/site/PageHead";
 import { CaBox } from "@/components/site/CaCopy";
-import { BRAND, CHAIN, TOKEN, buyUrl, chartUrl } from "@/config/brand";
+import { BRAND, CHAIN, LAUNCHPAD, TOKEN, buyUrl, chartUrl } from "@/config/brand";
 import { pageMeta } from "@/lib/seo";
 import { bookLive } from "@/config/contracts";
 
@@ -16,7 +16,7 @@ export default function TokenPage() {
   const buy = buyUrl();
   return (
     <>
-      <PageHead index="07 / Token" title={`${BRAND.symbol},`} accent="the project token." lead={`Token name ${BRAND.tokenName}, ticker ${BRAND.symbol}, on ${CHAIN.name} (gas ${CHAIN.nativeSymbol}). Launchpad: TBA.`} />
+      <PageHead index="07 / Token" title={`${BRAND.symbol},`} accent="the project token." lead={`Token name ${BRAND.tokenName}, ticker ${BRAND.symbol}, on ${CHAIN.name} (gas ${CHAIN.nativeSymbol}). Launchpad: ${TOKEN.isLive ? LAUNCHPAD.name : "TBA"}.`} />
       <div className="lane pb-24 grid gap-6 max-w-[1000px]">
         <section className="panel grid gap-4">
           <div className="flex items-center gap-4">
