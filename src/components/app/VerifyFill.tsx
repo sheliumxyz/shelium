@@ -11,7 +11,7 @@ import { ethCall, orderOf } from "@/lib/chain";
 import { rpcCall } from "@/lib/client";
 import { leafOf, rootFromProof } from "@/lib/seal/merkle";
 import { fmtBase, fmtQuote, fromJson, sheetRoot, slotProof, unitPrice, type Sheet } from "@/lib/seal/sheet";
-import { decodeFill } from "@/lib/seal/tx";
+import { decodeFill, describeNonFill } from "@/lib/seal/tx";
 
 type Check = { label: string; ok: boolean | null; detail: string };
 type FillEv = { index: bigint; baseAmount: bigint; quoteAmount: bigint; quoteLimit: bigint; leaf: Hex; route: number };
@@ -29,29 +29,33 @@ export function VerifyFill() {
   const [tx, setTx] = useState(params.get("tx") ?? "");
   const [checks, setChecks] = useState<Check[] | null>(null);
   const [summary, setSummary] = useState<string | null>(null);
+  const [notFill, setNotFill] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   const run = useCallback(async (hash: string) => {
     setBusy(true);
     setChecks(null);
     setSummary(null);
+    setNotFill(null);
     const out: Check[] = [];
     const add = (label: string, ok: boolean | null, detail: string) => out.push({ label, ok, detail });
     try {
       if (!/^0x[0-9a-fA-F]{64}$/.test(hash)) throw new Error("A transaction hash is 0x followed by 64 hex characters.");
       const [t, rc] = await Promise.all([
         rpcCall<{ to: string | null; input: Hex; from: string } | null>("eth_getTransactionByHash", [hash]),
-        rpcCall<{ status: string; blockNumber: string; logs: { address: string; topics: string[]; data: Hex }[] } | null>("eth_getTransactionReceipt", [hash]),
+        rpcCall<{ status: string; blockNumber: string; contractAddress?: string | null; logs: { address: string; topics: string[]; data: Hex }[] } | null>("eth_getTransactionReceipt", [hash]),
       ]);
       if (!t || !rc) throw new Error(`Transaction not found on ${CHAIN.name}.`);
       add("Transaction succeeded", rc.status === "0x1", `status ${rc.status}, block ${Number(BigInt(rc.blockNumber)).toLocaleString("en-US")}`);
-      const toBook = bookLive() && t.to?.toLowerCase() === CONTRACTS.book.toLowerCase();
-      add("Sent to SheliumSealBook", toBook, bookLive() ? `to ${t.to}` : "the book is not deployed yet, so no transaction can be a fill");
+      const what = describeNonFill({ to: t.to, input: t.input, contractAddress: rc.contractAddress }, bookLive() ? CONTRACTS.book : null);
       const d = decodeFill(t.input);
-      if (!d) {
-        add("Input is a fill", false, "the input is not fillFromPool or fillFromMatcher");
+      if (what || !d) {
+        const msg = what ?? "Its input is not a fill (fillFromPool or fillFromMatcher).";
+        add("What this transaction is", null, msg);
+        setNotFill(msg);
         throw new Error("done");
       }
+      add("Sent to SheliumSealBook", true, `to ${t.to}`);
       add("Input is a fill", true, `${d.fn}(order #${d.orderId}, slot #${d.slot.index}, ${d.proof.length}-hash proof)`);
       const localLeaf = leafOf(d.slot);
       const localRoot = rootFromProof(d.slot, d.proof);
@@ -116,8 +120,8 @@ export function VerifyFill() {
       </form>
       {checks ? (
         <div className="mt-6 grid gap-3">
-          <p className={`note ${pass ? "good" : "bad"} m-0`} data-testid="verify-verdict">
-            {pass ? "Every check passed." : "At least one check failed."} {summary}
+          <p className={`note ${notFill ? "warn" : pass ? "good" : "bad"} m-0`} data-testid="verify-verdict">
+            {notFill ? "This transaction is not a fill on SheliumSealBook, so there is no slot proof to check." : pass ? "Every check passed." : "At least one check failed."} {notFill ? null : summary}
           </p>
           <ul className="m-0 p-0 grid gap-2">
             {checks.map((c) => (

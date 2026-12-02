@@ -126,7 +126,7 @@ export default function Home() {
       <section className="sec lane" aria-labelledby="live-title">
         <div className="sec-head">
           <h2 id="live-title" className="h2" data-reveal="">
-            Live on
+            Read from
             <br />
             <span className="serif">{CHAIN.name}.</span>
           </h2>

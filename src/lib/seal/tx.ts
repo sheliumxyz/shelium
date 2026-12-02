@@ -67,3 +67,24 @@ export function decodeOpen(input: Hex): { side: number; root: Hex; escrow: bigin
     return null;
   }
 }
+
+/**
+ * Says in plain words what a transaction is when it is not a fill on the book, so /verify can name it instead of failing on
+ * raw fields (a contract creation has no "to"). Returns null when the input is a fill sent to the book.
+ */
+export function describeNonFill(tx: { to: string | null; input: Hex; contractAddress?: string | null }, book: string | null): string | null {
+  const isBook = (a: string | null | undefined) => Boolean(book && a && a.toLowerCase() === book.toLowerCase());
+  if (!tx.to) {
+    if (isBook(tx.contractAddress)) return "It is the deployment of SheliumSealBook itself (a contract creation), not a fill.";
+    return `It is a contract creation${tx.contractAddress ? ` (it created ${tx.contractAddress})` : ""}, not a call to SheliumSealBook.`;
+  }
+  if (!book) return "SheliumSealBook is not deployed yet, so no transaction can be a fill.";
+  if (!isBook(tx.to)) return `It was sent to ${tx.to}, not to SheliumSealBook (${book}).`;
+  if (decodeFill(tx.input)) return null;
+  try {
+    const d = decodeFunctionData({ abi: BOOK_ABI, data: tx.input });
+    return `It is a ${d.functionName}() call on SheliumSealBook, not a fill (fillFromPool or fillFromMatcher).`;
+  } catch {
+    return "It was sent to SheliumSealBook, but its input is not a fill (fillFromPool or fillFromMatcher).";
+  }
+}

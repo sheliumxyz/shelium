@@ -18,6 +18,7 @@ export default function DeskPage() {
         lead="For the matcher a trader names, and for the trader. Every slot is quoted on the live pool and pre-checked by the contract's own checkFill before any wallet opens. A slot fills at or inside its limit, or not at all."
       />
       <div className="lane pb-24">
+        <p className="body mb-8 max-w-3xl">Shelium runs no matcher service. A matcher is any wallet the trader names on the order; this desk runs in that wallet&apos;s own browser, and nothing here is hosted or run for you by Shelium.</p>
         <DeskView />
       </div>
     </>

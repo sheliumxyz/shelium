@@ -46,7 +46,7 @@ export default function TokenPage() {
         </section>
         <section className="panel">
           <h2 className="h3">What works without the token</h2>
-          <p className="body mt-3 mb-0">Everything that exists today: building a sheet, the visibility check, live pool quotes, opening and filling orders {bookLive() ? "on the live book" : "once the book is deployed"}, and checking any fill&apos;s proof. Checking a proof stays free.</p>
+          <p className="body mt-3 mb-0">Everything that exists today: building a sheet, the visibility check, live pool quotes, opening and filling orders {bookLive() ? "on the deployed book" : "once the book is deployed"}, and checking any fill&apos;s proof. Checking a proof stays free.</p>
         </section>
         <section className="panel">
           <div className="panel-head">

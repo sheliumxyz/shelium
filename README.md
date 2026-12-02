@@ -49,7 +49,7 @@ FORK_RPC=https://rpc.elysium.kinetiq.xyz forge test --match-contract Fork --evm-
 
 ### What was checked for this snapshot
 
-- 2026-12-01 (UTC): Node.js 25.8.2, forge 1.5.1. `npm run typecheck` exit 0; `npm test` 46 pass / 0 fail; `npm run build` 25 routes; `forge test` 36 passed (33 unit and fuzz tests in `SheliumSealBook.t.sol`, 3 invariants in `SheliumSealBook.invariant.t.sol`, 64 runs x 48 calls each); fork suite 4 passed against Elysium (a 0.5 HYPE buy paid exactly the v4 quoter's amount and delivered exactly 0.5 WHYPE; a limit 5 % under the market was refused; a 1 HYPE sell received exactly the quoted USDC).
+- 2026-12-02 (UTC): Node.js 25.8.2, forge 1.5.1. `npm run typecheck` exit 0; `npm test` 51 pass / 0 fail; `npm run build` 24 routes (the local deploy page was removed after the deployment); `forge test` 36 passed (33 unit and fuzz tests in `SheliumSealBook.t.sol`, 3 invariants in `SheliumSealBook.invariant.t.sol`, 64 runs x 48 calls each); fork suite 4 passed against Elysium (a 0.5 HYPE buy paid exactly the v4 quoter's amount and delivered exactly 0.5 WHYPE; a limit 5 % under the market was refused; a 1 HYPE sell received exactly the quoted USDC).
 - The browser end-to-end run (anvil fork of Elysium, injected wallets) is a local script that is not part of this repository.
 
 ## Look at the site
@@ -76,7 +76,7 @@ One deployment per pair. Constructor: `(base, quote, poolManager, baseIsWrappedN
 npm run verify-deployment -- --book <address> --book-tx <creation transaction>
 ```
 
-For the live book: `npm run verify-deployment -- --book 0x2ba7a36f52988e41452d2f09775fa4dfe97cbe5e --book-tx 0x14f6d742b40fa5721e9af46b6472723c36bf4f0539bb872efde240c45418dc4b` prints MATCH (checked 2 Dec 2026).
+For the deployed book: `npm run verify-deployment -- --book 0x2ba7a36f52988e41452d2f09775fa4dfe97cbe5e --book-tx 0x14f6d742b40fa5721e9af46b6472723c36bf4f0539bb872efde240c45418dc4b` prints MATCH (checked 2 Dec 2026).
 
 The script compares the code on Elysium with the build in this repository (immutables filled with the expected WHYPE, USDC and PoolManager), checks the creation input is this build plus the expected constructor arguments, and prints MATCH or the first difference. Set `VERIFY_RPC_URL` to use another RPC.
 
