@@ -5,15 +5,15 @@ import { isAddress } from "@/config/brand";
  *   book  SheliumSealBook (+ internal library SheliumTrancheMath, inlined). Constructor (base, quote, poolManager,
  *         baseIsWrappedNative) = (WHYPE, USDC, the v4 PoolManager, true). Holds the escrow of open orders only; no owner, no
  *         admin, no fee, no upgrade.
- * Not deployed yet: the owner deploys it from the local /deploy page. Until then every on-chain action says "not deployed yet"
- * and is disabled; sheets, roots, live pool quotes and slot proofs still run in the browser.
+ * Deployed on Elysium mainnet 2 Dec 2026 (block 15,206,804, deployer 0x2fa5cf2726617a2ab98e284d4f4a7f82f5350a43);
+ * `npm run verify-deployment` compares the on-chain code and constructor arguments with the shipped artifact.
  */
 const DEPLOYED = {
-  book: "TBA",
+  book: "0x2ba7a36f52988e41452d2f09775fa4dfe97cbe5e",
   /** Block of the deployment transaction (log scans start here). */
-  block: 0,
+  block: 15206804,
   /** Creation transaction. */
-  tx: "",
+  tx: "0x14f6d742b40fa5721e9af46b6472723c36bf4f0539bb872efde240c45418dc4b",
 };
 
 /**

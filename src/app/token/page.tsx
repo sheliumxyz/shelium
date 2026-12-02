@@ -3,6 +3,7 @@ import { PageHead } from "@/components/site/PageHead";
 import { CaBox } from "@/components/site/CaCopy";
 import { BRAND, CHAIN, TOKEN, buyUrl, chartUrl } from "@/config/brand";
 import { pageMeta } from "@/lib/seo";
+import { bookLive } from "@/config/contracts";
 
 export const metadata: Metadata = pageMeta({
   path: "/token",
@@ -45,7 +46,7 @@ export default function TokenPage() {
         </section>
         <section className="panel">
           <h2 className="h3">What works without the token</h2>
-          <p className="body mt-3 mb-0">Everything that exists today: building a sheet, the visibility check, live pool quotes, opening and filling orders once the book is deployed, and checking any fill&apos;s proof. Checking a proof stays free.</p>
+          <p className="body mt-3 mb-0">Everything that exists today: building a sheet, the visibility check, live pool quotes, opening and filling orders {bookLive() ? "on the live book" : "once the book is deployed"}, and checking any fill&apos;s proof. Checking a proof stays free.</p>
         </section>
         <section className="panel">
           <div className="panel-head">

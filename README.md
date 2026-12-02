@@ -9,7 +9,7 @@ Designing private spot orders for Elysium. Keep your full order size off the pub
 This repository is the working code behind https://shelium.xyz.
 
 - **What runs today, with no wallet.** The Seal page builds a real sheet in your browser (tranche sizes, limits, random salts, padding slots), computes its Merkle root, shows the exact `open()` calldata and, field by field, who could read what (decoded from that calldata), and quotes every tranche live on the HYPE/USDC Uniswap v4 pool on Elysium. The home page and `/api/market` read the pool's price and quotes at the current block.
-- **The contract is written and tested, not deployed yet.** `SheliumSealBook` holds the escrow of open orders and nothing else, checks each fill's Merkle proof and price limit, and has no owner, admin, fee, pause or upgrade. Until it is deployed the site says "not deployed yet" and disables opening, filling and cancelling; the fork tests already fill against the real Elysium pool.
+- **The contract is live on Elysium.** `SheliumSealBook` (`0x2ba7a36f52988e41452d2f09775fa4dfe97cbe5e`, deployed 2 Dec 2026, source verified on the Elysium explorer) holds the escrow of open orders and nothing else, checks each fill's Merkle proof and price limit, and has no owner, admin, fee, pause or upgrade. With a wallet you can open, fill and cancel orders; the fork tests also fill against the real Elysium pool.
 - **What becomes public.** Your address, the side, the escrow (an upper bound, optionally rounded up), the expiry, the matcher address and the root; after each fill, that one tranche's size, limit and the amounts that moved. The target, the remaining size and the unfilled tranches stay with you and the matcher you name.
 - **Concept, not built.** Token features: credits in $SHELIUM for an execution-history API. Only one pair (WHYPE/USDC). No hosted matcher service: fills come from the pool or from a matcher the trader names.
 - **What nothing here claims.** No claim that orders are invisible (filled tranches are public), no protection from price moves up to your own limit, no promised value for $SHELIUM. Smart contracts can fail in ways tests miss.
@@ -18,7 +18,7 @@ This repository is the working code behind https://shelium.xyz.
 
 | Path | What it is |
 |---|---|
-| `src/app/` | Pages (`/`, `/seal`, `/book`, `/book/[id]`, `/desk`, `/verify`, `/escrow`, `/method`, `/token`, `/api-docs`, local-only `/deploy`) and API routes (`/api/market`, `/api/book`, `/api/proof`, `/api/health`, `/api/chain`, `/api/rpc`). |
+| `src/app/` | Pages (`/`, `/seal`, `/book`, `/book/[id]`, `/desk`, `/verify`, `/escrow`, `/method`, `/token`, `/api-docs`) and API routes (`/api/market`, `/api/book`, `/api/proof`, `/api/health`, `/api/chain`, `/api/rpc`). |
 | `src/components/` | Interface components: the seal composer, order desk, slot grid, verifier, wallet dialog (EIP-6963 + WalletConnect). |
 | `src/config/` | `brand.ts` (name, ticker, token address, chain), `market.ts` (WHYPE, USDC, pool, quoter, PoolManager), `contracts.ts` (deployed book). |
 | `src/lib/seal/` | The sheet: Merkle leaves and proofs (same rules as the contract), building and splitting tranches, calldata, visibility rows, reason bits. |
@@ -66,7 +66,7 @@ Open http://localhost:4990. With no configuration the site reads the public Elys
 
 | Contract | Address | Explorer |
 |---|---|---|
-| SheliumSealBook | not deployed yet | — |
+| SheliumSealBook | `0x2ba7a36f52988e41452d2f09775fa4dfe97cbe5e` (block 15,206,804) | [elysium.kinetiq.xyz](https://elysium.kinetiq.xyz/address/0x2ba7a36f52988e41452d2f09775fa4dfe97cbe5e) |
 
 One deployment per pair. Constructor: `(base, quote, poolManager, baseIsWrappedNative)` = (WHYPE `0xbA876237B0F021A6c6D852d6c26E107997cC5E81`, USDC `0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65`, Uniswap v4 PoolManager `0xE2e105d3F7209A9DA11f83cCf3E7398a753823F1`, `true`). It records each order (trader, side, matcher, expiry, root, escrow, filled-slot bitmap) and holds only the escrow of open orders; `heldVsOwed()` shows balances against what it owes. The trader alone can cancel; after expiry anyone can return the escrow, and only to the trader; a matcher can fill slots inside their limits and nothing else. No owner, no admin, no fee, no upgrade. `checkFill()` returns the reasons a fill would be refused, so a page can show them before a wallet opens.
 
@@ -75,6 +75,8 @@ One deployment per pair. Constructor: `(base, quote, poolManager, baseIsWrappedN
 ```
 npm run verify-deployment -- --book <address> --book-tx <creation transaction>
 ```
+
+For the live book: `npm run verify-deployment -- --book 0x2ba7a36f52988e41452d2f09775fa4dfe97cbe5e --book-tx 0x14f6d742b40fa5721e9af46b6472723c36bf4f0539bb872efde240c45418dc4b` prints MATCH (checked 2 Dec 2026).
 
 The script compares the code on Elysium with the build in this repository (immutables filled with the expected WHYPE, USDC and PoolManager), checks the creation input is this build plus the expected constructor arguments, and prints MATCH or the first difference. Set `VERIFY_RPC_URL` to use another RPC.
 
@@ -114,7 +116,7 @@ $SHELIUM is the Shelium token on Elysium. Contract address: announced on https:/
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Shared rate-limit store (Redis REST) | `https://…`, token string |
 | `STORE_KEY_PREFIX` | Key prefix in that store | text, default `shelium:` |
 
-3. Contract: deploy `SheliumSealBook` with the constructor arguments above (Foundry `forge create`, or the local-only `/deploy` page with your wallet), put the address, block and transaction into `src/config/contracts.ts`, run `npm run verify-deployment`.
+3. Contract: deploy `SheliumSealBook` with the constructor arguments above (for example Foundry `forge create`), put the address, block and transaction into `src/config/contracts.ts`, run `npm run verify-deployment`.
 4. After the deploy: `/` answers 200, `/api/health` says `ok: true` with chain id 99901, `/api/market` returns a pool price.
 
 ## Contributing
